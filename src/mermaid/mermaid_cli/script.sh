@@ -33,11 +33,6 @@ cmd_args=(
   ${meta_cpus:+--jobs "$meta_cpus"}
 )
 
-if [ -n "$par_icon_packs" ]; then
-  IFS=";" read -ra icon_packs <<< "$par_icon_packs"
-  cmd_args+=(--iconPacks "${icon_packs[@]}")
-fi
-
 if [ -n "$par_icon_packs_names_and_urls" ]; then
   IFS=";" read -ra icon_packs_names_and_urls <<< "$par_icon_packs_names_and_urls"
   cmd_args+=(--iconPacksNamesAndUrls "${icon_packs_names_and_urls[@]}")

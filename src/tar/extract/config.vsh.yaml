@@ -1,0 +1,198 @@
+name: extract
+namespace: tar
+description: |
+  Extract files from a tar archive.
+argument_groups:
+  - name: Input arguments
+    arguments:
+      - name: "--file"
+        type: file
+        required: true
+        description: Archive file.
+        example: archive.tar
+  - name: Operation modifiers
+    arguments:
+      - name: --hole_detection
+        type: string
+        description: |
+          Use specified method to detect holes in sparse files.  This option
+          implies --sparse. Default is seek with fallback to raw when not
+          applicable.
+        required: false
+        choices: ["raw", "seek"]
+      - name: --seek
+        type: boolean_true
+        alternatives: [-n]
+        description: |
+          Assume the archive is seekable.  Normally tar determines
+          automatically whether the archive can be seeked or not.
+          This option is intended for use in cases when such
+          recognition fails.
+      - name: --no_seek
+        type: boolean_true
+        description: |
+          Assume the archive is not seekable.
+      - name: --occurrence
+        type: integer
+        required: false
+        description:
+          Process only the Nth occurrence of each file in the
+          archive, where N is the provided value.
+        example: 1
+      - name: --restrict
+        type: boolean_true
+        description: |
+          Disable the use of some potentially harmful options.
+    - name: "Overwrite control"
+      arguments:
+        - name: --keep_old_files
+          alternatives: [-k]
+          type: boolean_true
+          description: |
+            Don't replace existing files when extracting.
+        - name: --keep_newer_files
+          type: boolean_true
+          description: |
+            Don't replace existing files that are newer than their
+            archive copies.
+        - name: --keep_directory_symlink
+          type: boolean_true
+          description: | 
+            Don't replace existing symlinks to directories when
+            extracting.
+        - name: --no_overwrite_dir
+          type: boolean_true
+          description: |
+            Preserve metadata of existing directories.
+
+#TODO
+        # - name: --one_top_level
+        #   type: boolean_true
+        #   description: |
+        #     Extract files into 
+
+        - name: --overwrite
+          type: boolean_true
+          description: |
+            Overwrite existing files when extracting.
+        - name: --overwrite_dir
+          type: boolean
+          default: true
+          description: Overwrite metadata of existing directories when extracting.
+        - name: --recursive_unlink
+          type: boolean_true
+          description: |
+            Recursively remove all files in the directory prior to
+            extracting it.
+        - name: --skip_old_files
+          type: boolean_true
+          description: | 
+            Don't replace existing files when extracting, silently
+            skip over them.
+        - name: --unlink_first
+          type: boolean_true
+          description: |
+            Remove each file prior to extracting over it.
+
+    - name: "Handling of file attributes"
+      arguments:
+        - name: --atime_preserve
+          type: string
+          choices: [replace, system]
+          default: null
+          example: replace
+          description: |
+            Preserve access times on dumped files either by restoring
+              the times after reading (replace, this is the default) 
+              or by not setting the times in the first place (system).
+        - name: --delay_directory_restore
+          type: boolean_false
+          description: |
+            Delay setting modification times and permissions of
+            extracted directories until the end of extraction.  Use
+            this option when extracting from an archive which has
+            unusual member ordering.
+        - name: --group
+          type: string
+          required: false
+          description: |
+            Force the group owner for added files. Specify a value in the format NAME[:GID] 
+            If GID is not supplied, NAME can be either a user name or numeric GID
+            In this case the missing part (GID or name) will be
+            inferred from the current host's group database.
+        - name: --group_map
+          type: file
+          required: false
+          description: |
+            Read group translation map from a the specified file. Empty 
+            lines are ignored. Comments are introduced with # sign
+            and extend to the end of line. Each non-empty line defines
+            translation for a single group. It must consist of two
+            fields, delimited by any amount of whitespace:
+
+            OLDGRP NEWGRP[:NEWGID]
+
+            OLDGRP is either a valid group name or a GID prefixed with
+            +. Unless NEWGID is supplied, NEWGRP must also be either
+            a valid group name or a +GID. Otherwise, both NEWGRP and
+            NEWGID need not be listed in the system group database.
+
+            As a result, each input file with owner group OLDGRP will
+            be stored in archive with owner group NEWGRP and GID
+            NEWGID.
+        - name: --mode
+          type: string
+          required: false
+          description: |
+            Force the specified symbolic mode for added files.
+        - name: --mtime
+          type: string
+          required: false
+          description: |
+            Set mtime for added files. The specified date or time is either a
+            date/time in almost arbitrary format.
+        - name: --touch
+          alternatives: ["-m"]
+          type: boolean_true
+          description: | 
+            Don't extract file modified time.
+        - name: --no_delay_directory_restore
+          type: boolean_true
+          description: |
+            Cancel the effect of a prior --delay-directory-restore
+            option. Use this option if you have used '--delay-directory-restore' in 
+            the TAR_OPTIONS variable and wish to temporarily disable it.
+        - name: --no_same_owner
+          type: boolean
+          default: 
+          description: |
+            Extract files as yourself (default for ordinary users).
+        - name: --no_same_permissions
+          type: boolean
+
+
+
+        
+
+
+
+          
+
+          
+  # Unused arguments that were applicable to operation mode --extract:
+    # --check-device
+    # -g, --listed-incremental=FILE
+    # -G, --incremental
+    # --ignore-failed-read
+    # --sparse
+    # --sparse-version
+    # --ignore-command-error
+    # --no-ignore-command-error
+    # -O, --to-stdout
+    # --to-command=
+
+
+
+      
+
+

@@ -117,12 +117,6 @@ argument_groups:
         description: |
           If set, output a PDF with the given paper size, instead of fitting
           the diagram.
-      - name: --icon_packs
-        type: string
-        multiple: true
-        description: |
-          Installed icon packs to use, e.g. @iconify-json/logos. These should be
-          Iconify NPM packages that expose an icons.json file.
       - name: --icon_packs_names_and_urls
         type: string
         multiple: true
@@ -130,7 +124,7 @@ argument_groups:
           Icon packs to use, e.g. azure#file:///tmp/icons.json, where the name
           (prefix) of the icon pack is defined before the "#" and the URL of the
           JSON definition after the "#". These will be downloaded when needed.
-          Use file:// URIs to reference local files.
+          Local files are unsupported.
         example: "logos#https://unpkg.com/@iconify-json/logos/icons.json"
       - name: --quiet
         alternatives: -q

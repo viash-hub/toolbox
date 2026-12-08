@@ -1,10 +1,12 @@
-# toolbox v0.1.1
+# toolbox v0.x.x
 
 ## NEW FEATURES
 
 * `gunzip`: Add gunzip functionality to decompress gzip-compressed files (PR #15).
 
 * `mermaid/mermaid_cli`: Render Mermaid diagrams and Markdown files to SVG, PNG or PDF using mermaid-cli (PR #18).
+
+# toolbox v0.1.1
 
 ## MINOR CHANGES
 
