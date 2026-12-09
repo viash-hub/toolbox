@@ -4,6 +4,10 @@
 
 * `gunzip`: Add gunzip functionality to decompress gzip-compressed files (PR #15).
 
+## MINOR CHANGES
+
+* Bump viash to `0.9.7` (PR #20).
+
 # toolbox v0.1.1
 
 ## MINOR CHANGES
