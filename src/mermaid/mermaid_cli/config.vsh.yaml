@@ -40,14 +40,14 @@ argument_groups:
         direction: input
         description: CSS file for the page, used as Mermaid's `themeCSS`.
         example: style.css
-      - name: --puppeteer_config_file
-        alternatives: -p
+      - name: --icon_pack_files
         type: file
         direction: input
+        multiple: true
         description: |
-          JSON configuration file for Puppeteer. If not provided, a default
-          configuration is used which runs Chromium without a sandbox.
-        example: puppeteer-config.json
+          Local Iconify icon pack JSON files (icons.json). The pack name is taken
+          from the file's top-level "prefix" field.
+        example: logos.json
 
   - name: Outputs
     arguments:
@@ -71,6 +71,14 @@ argument_groups:
 
   - name: Arguments
     arguments:
+      - name: --puppeteer_config
+        type: string
+        default: '{"executablePath": "/usr/bin/chromium", "args": ["--no-sandbox", "--disable-gpu"]}'
+        description: |
+          Puppeteer launch options as a JSON string. The default uses the
+          Chromium installed in the container. A custom value replaces the
+          default, so keep `executablePath` and `--no-sandbox` (the container
+          runs as root).
       - name: --output_format
         alternatives: -e
         type: string
@@ -121,10 +129,8 @@ argument_groups:
         type: string
         multiple: true
         description: |
-          Icon packs to use, e.g. azure#file:///tmp/icons.json, where the name
-          (prefix) of the icon pack is defined before the "#" and the URL of the
-          JSON definition after the "#". These will be downloaded when needed.
-          Local files are unsupported.
+          Remote icon packs to use, as <name>#<url>. These will be downloaded
+          when needed. For local files, use --icon_pack_files instead.
         example: "logos#https://unpkg.com/@iconify-json/logos/icons.json"
       - name: --quiet
         alternatives: -q
@@ -144,14 +150,13 @@ engines:
     image: node:26-bookworm-slim
     setup:
       - type: apt
-        packages: [procps, chromium, fonts-liberation, fonts-noto-color-emoji]
+        packages: [procps, jq, chromium, fonts-liberation, fonts-noto-color-emoji]
       - type: docker
         env:
           - PUPPETEER_SKIP_DOWNLOAD=true
         run: |
           npm install --global @mermaid-js/mermaid-cli@12.0.0 && \
           npm cache clean --force && \
-          echo '{"executablePath": "/usr/bin/chromium", "args": ["--no-sandbox", "--disable-gpu"]}' > /puppeteer-config.json && \
           mmdc --version | sed 's/\(.*\)/mermaid-cli: "\1"/' > /var/software_versions.txt
 
 runners:
