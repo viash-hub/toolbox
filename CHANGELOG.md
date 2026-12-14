@@ -8,6 +8,8 @@
 
 * Bump viash to `0.9.7` (PR #20).
 
+* `gzip`: Add gzip functionality to compress and decompress files (PR #17).
+
 # toolbox v0.1.1
 
 ## MINOR CHANGES
